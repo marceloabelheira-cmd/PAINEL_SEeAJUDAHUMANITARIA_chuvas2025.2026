@@ -1196,10 +1196,10 @@ function renderGRAC(){
   const porOrg = GR.map(g=>`
     <section class="gorg">
       <header><b>${esc(g.org)}</b><span>${esc(g.nome)}</span><small>${g.mun.length} município${g.mun.length>1?"s":""}</small></header>
-      <div class="gmuns">${g.mun.map(([m,it,o])=>`<div class="gm${o?' gout':''}"><h4>${esc(m)}</h4>${o?`<p class="gdt">${esc(o)} · fora do período chuvoso</p>`:""}<ul>${it.map(itemLi).join("")}</ul></div>`).join("")}</div>
+      <div class="gmuns">${g.mun.map(([m,it,o])=>`<div class="gm${o?' gout':''}"><h4>${esc(m)}</h4>${o?`<p class="gdt">${esc(o)} · fora do período chuvoso</p>`:`<p class="gdt">Informação de 01/03/2026</p>`}<ul>${it.map(itemLi).join("")}</ul></div>`).join("")}</div>
     </section>`).join("");
   const porMun = GR_MUN.slice().sort((a,b)=>a.localeCompare(b,"pt")).map(m=>{
-    const blocos = GR.filter(g=>g.mun.some(x=>x[0]===m)).map(g=>{ const e=g.mun.find(x=>x[0]===m); return `<div class="gsub"><span class="gtag">${esc(g.org)}</span>${e[2]?`<p class="gdt">${esc(e[2])} · fora do período chuvoso</p>`:""}<ul>${e[1].map(itemLi).join("")}</ul></div>`; }).join("");
+    const blocos = GR.filter(g=>g.mun.some(x=>x[0]===m)).map(g=>{ const e=g.mun.find(x=>x[0]===m); return `<div class="gsub"><span class="gtag">${esc(g.org)}</span>${e[2]?`<p class="gdt">${esc(e[2])} · fora do período chuvoso</p>`:`<p class="gdt">Informação de 01/03/2026</p>`}<ul>${e[1].map(itemLi).join("")}</ul></div>`; }).join("");
     const dec = DEC.find(d=>d.m===m);
     return `<div class="gm"><h4>${esc(m)}${dec?` <a class="gdec" href="#${dec.id}">decreto SE</a>`:""}</h4>${blocos}</div>`;
   }).join("");
